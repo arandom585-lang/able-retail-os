@@ -521,3 +521,9 @@ footer {
     break-inside: avoid;
   }
 }
+
+.login .outlineBtn {
+  margin-top: 10px;
+  border: 1px solid #bbb;
+  justify-content: center;
+}

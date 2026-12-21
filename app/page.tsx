@@ -21,7 +21,7 @@ import {
   Receipt,
 } from "lucide-react";
 import { modules, groups, Data, Row } from "../lib/catalog";
-import type { User } from "../lib/server";
+import { localRequest as api, type User } from "../lib/demo";
 import { report } from "../lib/report";
 import { Records, csv, label } from "../components/records";
 import { Dashboard } from "../components/dashboard";
@@ -42,38 +42,13 @@ const titles: Record<string, string> = {
   queue: "Approval queue",
   ai: "ABLE AI Store Assistant",
 };
-async function api(body?: unknown) {
-  const res = await fetch(
-    "/api",
-    body
-      ? {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
-        }
-      : { cache: "no-store" },
-  );
-  const json = await res.json();
-  if (!res.ok) throw Error(json.error);
-  return json;
-}
 const brand = (
   <div className="brand">
     ABLE <span>Retail OS</span>
   </div>
 );
 export default function Home() {
-  const [demo, setDemo] = useState(false);
-  function update(value: State | null | { demo: true }) {
-    if (value && "demo" in value) {
-      setDemo(true);
-      setState(null);
-    } else {
-      setState(value);
-      if (value) setDemo(value.user.demo);
-    }
-  }
-  const [state, setState] = useState<State | null>(),
+  const [state, update] = useState<State | null>(),
     [page, select] = useState("home"),
     [group, expand] = useState(""),
     [dark, theme] = useState(false),
@@ -87,7 +62,7 @@ export default function Home() {
   useEffect(() => {
     api()
       .then(update)
-      .catch(() => warn("Database unavailable. Reload to retry."));
+      .catch(() => warn("Allow browser storage and reload the demo."));
   }, []);
   useEffect(() => {
     const route = () => select(location.hash.slice(1) || "home");
@@ -111,7 +86,8 @@ export default function Home() {
     try {
       if (body?.op === "ask") {
         const result = await api(body);
-        answer([{ ...result, question: body.question }, ...history]);
+        if (result)
+          answer([{ ...result, question: String(body.question) }, ...history]);
         return true;
       }
       if (body) await api(body);
@@ -157,55 +133,36 @@ export default function Home() {
           }}
         >
           <small>ABLE SOFTWARE &nbsp; / &nbsp; DEMO</small>
-          <h2>{demo ? "Explore ABLE Retail OS" : "Sign in"}</h2>
+          <h2>Explore ABLE Retail OS</h2>
           <p>Zudio Nagercoil Demo · Fictional workspace</p>
           <label>
-            {demo ? "Demo role" : "Account"}
+            Account
             <select name="login">
-              {(demo
-                ? ["manager", "hr", "inventory", "finance", "employee"]
-                : [
-                    "manager",
-                    "owner",
-                    "admin",
-                    "hr",
-                    "inventory",
-                    "finance",
-                    "employee",
-                  ]
-              ).map((x) => (
-                <option key={x} value={x}>
-                  {demo
-                    ? (
-                        {
-                          manager: "Store Manager",
-                          hr: "HR Manager",
-                          inventory: "Inventory Manager",
-                          finance: "Finance Manager",
-                          employee: "Employee",
-                        } as Record<string, string>
-                      )[x]
-                    : x}
-                </option>
-              ))}
+              <option value="owner">Owner</option>
             </select>
           </label>
-          {demo ? (
-            <p>Read-only access · 30-minute session</p>
-          ) : (
-            <label>
-              Password
-              <input
-                name="password"
-                type="password"
-                required
-                autoComplete="current-password"
-              />
-            </label>
-          )}
-          <Button disabled={busy}>
-            {demo ? "Explore Demo" : "Open workspace"}
+          <label>
+            Password
+            <input
+              name="password"
+              required
+              type="password"
+              autoComplete="current-password"
+            />
+          </label>
+          <p>
+            Demo password · <b>demo123</b>
+          </p>
+          <Button disabled={busy}>Sign in</Button>
+          <Button
+            type="button"
+            variant="outline"
+            disabled={busy}
+            onClick={() => run({ op: "explore" })}
+          >
+            Explore Demo
           </Button>
+          <p>Fictional session · Changes stay in this browser.</p>
           <p>
             Independent demonstration by Able Software. Not an official Zudio
             product.
@@ -393,15 +350,13 @@ export default function Home() {
             <summary>{u.login.slice(0, 2).toUpperCase()}</summary>
             <section>
               <p>{u.role}</p>
-              <button onClick={() => run({ op: "logout" })}>
-                Sign out / switch role
-              </button>
+              <button onClick={() => run({ op: "logout" })}>Sign out</button>
             </section>
           </details>
         </header>
         <main>
           <small>
-            {u.demo ? "READ-ONLY · " : ""}FICTIONAL DEMO &nbsp; / &nbsp;{" "}
+            LOCAL · FICTIONAL DEMO &nbsp; / &nbsp;{" "}
             {new Date(today).toLocaleDateString("en-IN", {
               day: "numeric",
               month: "long",
@@ -460,7 +415,7 @@ export default function Home() {
               t={t}
               d={d}
               today={today}
-              readonly={u.demo}
+              readonly={false}
               own={u.own}
               initial={filter}
               save={(payload) => run({ op: "write", payload })}

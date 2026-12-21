@@ -3,19 +3,16 @@
   "version": "1.0.0",
   "description": "AI-powered retail ERP, CRM and HRMS platform developed by Able Software.",
   "scripts": {
-    "test": "node hosted-test.mjs && node --env-file=.env test.mjs",
+    "test": "node test.mjs",
     "dev": "next dev --webpack -H 127.0.0.1",
     "start": "next start -H 127.0.0.1",
     "build": "next build --webpack",
     "lint": "eslint app lib components",
-    "typecheck": "tsc --noEmit",
-    "seed": "node --env-file=.env prisma/seed.mjs",
-    "postinstall": "prisma generate"
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
   "dependencies": {
-    "@prisma/client": "^6.19.3",
     "@radix-ui/react-slot": "^1.5.4",
     "@tailwindcss/postcss": "^4.3.5",
     "@tanstack/react-table": "^8.21.3",
@@ -31,7 +28,6 @@
     "papaparse": "^5.7.2",
     "playwright-core": "^1.66.1",
     "prettier": "^3.10.3",
-    "prisma": "^6.19.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.94.0",
@@ -40,9 +36,5 @@
     "typescript": "^5.9.3",
     "zod": "^4.6.7"
   },
-  "private": true,
-  "overrides": {
-    "effect": "3.22.6",
-    "deepmerge-ts": "8.0.0"
-  }
+  "private": true
 }

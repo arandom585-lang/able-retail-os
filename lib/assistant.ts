@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { demo, snapshot, User, db, today } from "./server";
+import type { Data } from "./catalog";
 import { report, sum } from "./report";
 import { inr } from "./catalog";
 import { Row } from "./catalog";
@@ -16,59 +16,13 @@ const intents: Record<string, RegExp> = {
   tasks: /task|பணி|வேலை/,
   summary: /report|summar|overview|அறிக்கை|சுருக்க/,
 };
-export function mode() {
-  if (demo) return "offline";
-  return process.env.AI_MODEL &&
-    process.env.AI_URL &&
-    (process.env.AI_MODE === "ollama" ||
-      (process.env.AI_MODE === "openai" && process.env.AI_KEY))
-    ? process.env.AI_MODE
-    : "offline";
-}
-export async function ask(u: User, input: unknown) {
+export function ask(d: Data, day: string, input: unknown) {
   const question = z.string().trim().min(1).max(500).parse(input);
   const ta = /[\u0b80-\u0bff]/.test(question);
-  let topic = Object.keys(intents).find((k) =>
+  const topic = Object.keys(intents).find((k) =>
     intents[k].test(question.toLowerCase()),
   );
-  let provider = mode();
-  if (provider !== "offline") {
-    try {
-      const messages = [
-        {
-          role: "system",
-          content:
-            "Classify only. Return exactly one word: " +
-            Object.keys(intents).join(", ") +
-            ", unknown",
-        },
-        { role: "user", content: question },
-      ];
-      const result = await fetch(process.env.AI_URL!, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(provider === "openai"
-            ? { Authorization: "Bearer " + process.env.AI_KEY }
-            : {}),
-        },
-        body: JSON.stringify({
-          model: process.env.AI_MODEL,
-          messages,
-          stream: false,
-        }),
-        signal: AbortSignal.timeout(8000),
-      }).then((r) => r.json());
-      const intent = String(
-        result.message?.content ?? result.choices?.[0]?.message?.content,
-      ).trim();
-      topic = Object.hasOwn(intents, intent) ? intent : undefined;
-    } catch {
-      provider = "offline";
-    }
-  }
-  const d = await snapshot(u),
-    day = today(),
+  const provider = "offline",
     m = day.slice(0, 7),
     r = report(d, day);
   let rows: Row[] = [],
@@ -89,7 +43,7 @@ export async function ask(u: User, input: unknown) {
   };
   const staff = (id: Row[string]) =>
     (d.employee || d.people).find((e) => e.id === id)?.name || id;
-  if (topic === "summary" && !u.own)
+  if (topic === "summary")
     set(
       "Operations",
       "கடை சுருக்கம்",
@@ -217,17 +171,6 @@ export async function ask(u: User, input: unknown) {
       })),
       m,
     );
-  if (!demo)
-    await db.conversation.createMany({
-      data: [
-        {
-          branch: u.branch,
-          account: u.id,
-          question,
-          topic: topic || "unknown",
-        },
-      ],
-    });
   return {
     provider,
     title:
