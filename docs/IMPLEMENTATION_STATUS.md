@@ -18,3 +18,6 @@ Updated public tour, API, role restrictions, session handling, assistant, record
 
 ## Hosting readiness recheck
 Added vercel.json for the Next.js root, Singapore region and security headers. lib/hosted.ts validates pooled Neon configuration and limits Prisma connections. hosted-test.mjs checks the URL policy. No schema changes. Local production build, lint, typecheck, integration tests, Chrome tour and dependency audit passed. No cloud connections were tested. The dedicated database remains pending by request. Preserve the trial until a no-charge launch is possible.
+
+## Browser-only recovery
+This supersedes the hosted database configuration above. Production and local demos use lib/seed.ts and lib/demo.ts. The prior backend is archived under database/. No cloud provider or keys required. Browser-only owner edits persist locally. The assistant uses deterministic queries. See DEPLOYMENT.md for the incident and verification. A chart width guard prevents transient overflow on viewport changes.

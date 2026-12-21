@@ -527,3 +527,12 @@ footer {
   border: 1px solid #bbb;
   justify-content: center;
 }
+
+/* Bound the chart during the frame before ResizeObserver updates its width. */
+.charts .recharts-wrapper,
+.charts .recharts-surface {
+  max-width: 100%;
+}
+.charts .recharts-responsive-container {
+  overflow: clip;
+}
