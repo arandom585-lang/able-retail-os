@@ -1,0 +1,511 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model absence {
+  id                                  Int      @id @default(autoincrement())
+  branch                              Int
+  employee                            Int
+  day                                 String
+  reason                              String
+  status                              String   @default("Pending")
+  branch_absence_branchTobranch       branch   @relation("absence_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  employee_absence_employeeToemployee employee @relation("absence_employeeToemployee", fields: [employee], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([employee, day])
+}
+
+model account {
+  id                                           Int             @id @default(autoincrement())
+  branch                                       Int
+  login                                        String          @unique
+  password                                     String
+  role                                         String
+  employee                                     Int
+  branch_account_branchTobranch                branch          @relation("account_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  employee_account_employeeToemployee          employee        @relation("account_employeeToemployee", fields: [employee], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  roles                                        roles           @relation(fields: [role], references: [name], onDelete: NoAction, onUpdate: NoAction)
+  approval_approval_accountToaccount           approval[]      @relation("approval_accountToaccount")
+  audit_audit_accountToaccount                 audit[]         @relation("audit_accountToaccount")
+  conversation_conversation_accountToaccount   conversation[]  @relation("conversation_accountToaccount")
+  session_token_session_token_accountToaccount session_token[] @relation("session_token_accountToaccount")
+}
+
+model approval {
+  id                                Int      @id @default(autoincrement())
+  branch                            Int
+  entity                            String
+  record                            Int
+  decision                          String
+  account                           Int
+  created                           DateTime @default(now()) @db.Timestamp(6)
+  account_approval_accountToaccount account  @relation("approval_accountToaccount", fields: [account], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  branch_approval_branchTobranch    branch   @relation("approval_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model asset {
+  id                                   Int           @id @default(autoincrement())
+  branch                               Int
+  name                                 String
+  employee                             Int
+  warranty                             String
+  service                              String
+  branch_asset_branchTobranch          branch        @relation("asset_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  employee_asset_employeeToemployee    employee      @relation("asset_employeeToemployee", fields: [employee], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  maintenance_maintenance_assetToasset maintenance[] @relation("maintenance_assetToasset")
+}
+
+model attendance {
+  id                                     Int      @id @default(autoincrement())
+  branch                                 Int
+  employee                               Int
+  day                                    String
+  arrival                                String
+  departure                              String
+  status                                 String
+  late                                   Int      @default(0)
+  early                                  Int      @default(0)
+  overtime                               Int      @default(0)
+  branch_attendance_branchTobranch       branch   @relation("attendance_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  employee_attendance_employeeToemployee employee @relation("attendance_employeeToemployee", fields: [employee], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([employee, day])
+}
+
+model audit {
+  id                             Int      @id @default(autoincrement())
+  branch                         Int
+  account                        Int
+  action                         String
+  created                        DateTime @default(now()) @db.Timestamp(6)
+  account_audit_accountToaccount account  @relation("audit_accountToaccount", fields: [account], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  branch_audit_branchTobranch    branch   @relation("audit_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model balance {
+  id                               Int     @id @default(autoincrement())
+  branch                           Int
+  variant                          Int     @unique
+  location                         String
+  quantity                         Int
+  branch_balance_branchTobranch    branch  @relation("balance_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  variant_balance_variantTovariant variant @relation("balance_variantTovariant", fields: [variant], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model branch {
+  id                                             Int             @id @default(autoincrement())
+  organization                                   Int
+  name                                           String
+  absence_absence_branchTobranch                 absence[]       @relation("absence_branchTobranch")
+  account_account_branchTobranch                 account[]       @relation("account_branchTobranch")
+  approval_approval_branchTobranch               approval[]      @relation("approval_branchTobranch")
+  asset_asset_branchTobranch                     asset[]         @relation("asset_branchTobranch")
+  attendance_attendance_branchTobranch           attendance[]    @relation("attendance_branchTobranch")
+  audit_audit_branchTobranch                     audit[]         @relation("audit_branchTobranch")
+  balance_balance_branchTobranch                 balance[]       @relation("balance_branchTobranch")
+  organization_branch_organizationToorganization organization    @relation("branch_organizationToorganization", fields: [organization], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  category_category_branchTobranch               category[]      @relation("category_branchTobranch")
+  complaint_complaint_branchTobranch             complaint[]     @relation("complaint_branchTobranch")
+  conversation_conversation_branchTobranch       conversation[]  @relation("conversation_branchTobranch")
+  correction_correction_branchTobranch           correction[]    @relation("correction_branchTobranch")
+  customer_customer_branchTobranch               customer[]      @relation("customer_branchTobranch")
+  department_department_branchTobranch           department[]    @relation("department_branchTobranch")
+  designation_designation_branchTobranch         designation[]   @relation("designation_branchTobranch")
+  employee_employee_branchTobranch               employee[]      @relation("employee_branchTobranch")
+  expense_expense_branchTobranch                 expense[]       @relation("expense_branchTobranch")
+  holiday_holiday_branchTobranch                 holiday[]       @relation("holiday_branchTobranch")
+  incident_incident_branchTobranch               incident[]      @relation("incident_branchTobranch")
+  line_line_branchTobranch                       line[]          @relation("line_branchTobranch")
+  maintenance_maintenance_branchTobranch         maintenance[]   @relation("maintenance_branchTobranch")
+  movement_movement_branchTobranch               movement[]      @relation("movement_branchTobranch")
+  notification_notification_branchTobranch       notification[]  @relation("notification_branchTobranch")
+  payroll_payroll_branchTobranch                 payroll[]       @relation("payroll_branchTobranch")
+  period_period_branchTobranch                   period[]        @relation("period_branchTobranch")
+  product_product_branchTobranch                 product[]       @relation("product_branchTobranch")
+  purchase_purchase_branchTobranch               purchase[]      @relation("purchase_branchTobranch")
+  receipt_receipt_branchTobranch                 receipt[]       @relation("receipt_branchTobranch")
+  requisition_requisition_branchTobranch         requisition[]   @relation("requisition_branchTobranch")
+  roster_roster_branchTobranch                   roster[]        @relation("roster_branchTobranch")
+  salary_salary_branchTobranch                   salary[]        @relation("salary_branchTobranch")
+  session_token_session_token_branchTobranch     session_token[] @relation("session_token_branchTobranch")
+  shift_shift_branchTobranch                     shift[]         @relation("shift_branchTobranch")
+  supplier_supplier_branchTobranch               supplier[]      @relation("supplier_branchTobranch")
+  task_task_branchTobranch                       task[]          @relation("task_branchTobranch")
+  variant_variant_branchTobranch                 variant[]       @relation("variant_branchTobranch")
+}
+
+model category {
+  id                                 Int       @id @default(autoincrement())
+  branch                             Int
+  name                               String
+  branch_category_branchTobranch     branch    @relation("category_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  product_product_categoryTocategory product[] @relation("product_categoryTocategory")
+}
+
+model complaint {
+  id                                    Int      @id @default(autoincrement())
+  branch                                Int
+  customer                              Int
+  kind                                  String
+  details                               String
+  rating                                Int
+  followup                              String
+  status                                String   @default("Open")
+  branch_complaint_branchTobranch       branch   @relation("complaint_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  customer_complaint_customerTocustomer customer @relation("complaint_customerTocustomer", fields: [customer], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model conversation {
+  id                                    Int      @id @default(autoincrement())
+  branch                                Int
+  account                               Int
+  question                              String
+  topic                                 String
+  created                               DateTime @default(now()) @db.Timestamp(6)
+  account_conversation_accountToaccount account  @relation("conversation_accountToaccount", fields: [account], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  branch_conversation_branchTobranch    branch   @relation("conversation_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model correction {
+  id                                     Int      @id @default(autoincrement())
+  branch                                 Int
+  employee                               Int
+  day                                    String
+  arrival                                String
+  departure                              String
+  status                                 String   @default("Pending")
+  branch_correction_branchTobranch       branch   @relation("correction_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  employee_correction_employeeToemployee employee @relation("correction_employeeToemployee", fields: [employee], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model customer {
+  id                                     Int         @id @default(autoincrement())
+  branch                                 Int
+  name                                   String
+  contact                                String
+  complaint_complaint_customerTocustomer complaint[] @relation("complaint_customerTocustomer")
+  branch_customer_branchTobranch         branch      @relation("customer_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model department {
+  id                                       Int        @id @default(autoincrement())
+  branch                                   Int
+  name                                     String
+  branch_department_branchTobranch         branch     @relation("department_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  employee_employee_departmentTodepartment employee[] @relation("employee_departmentTodepartment")
+  product_product_departmentTodepartment   product[]  @relation("product_departmentTodepartment")
+}
+
+model designation {
+  id                                         Int        @id @default(autoincrement())
+  branch                                     Int
+  name                                       String
+  branch_designation_branchTobranch          branch     @relation("designation_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  employee_employee_designationTodesignation employee[] @relation("employee_designationTodesignation")
+}
+
+model employee {
+  id                                            Int          @id @default(autoincrement())
+  branch                                        Int
+  name                                          String
+  department                                    Int
+  designation                                   Int
+  phone                                         String       @default("")
+  emergency                                     String       @default("")
+  joined                                        String       @default("")
+  employment                                    String       @default("Full time")
+  manager                                       String       @default("")
+  photo                                         String       @default("")
+  documents                                     String       @default("")
+  status                                        String       @default("Active")
+  entitlement                                   Int          @default(18)
+  absence_absence_employeeToemployee            absence[]    @relation("absence_employeeToemployee")
+  account_account_employeeToemployee            account[]    @relation("account_employeeToemployee")
+  asset_asset_employeeToemployee                asset[]      @relation("asset_employeeToemployee")
+  attendance_attendance_employeeToemployee      attendance[] @relation("attendance_employeeToemployee")
+  correction_correction_employeeToemployee      correction[] @relation("correction_employeeToemployee")
+  branch_employee_branchTobranch                branch       @relation("employee_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  department_employee_departmentTodepartment    department   @relation("employee_departmentTodepartment", fields: [department], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  designation_employee_designationTodesignation designation  @relation("employee_designationTodesignation", fields: [designation], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  payroll_payroll_employeeToemployee            payroll[]    @relation("payroll_employeeToemployee")
+  roster_roster_employeeToemployee              roster[]     @relation("roster_employeeToemployee")
+  salary_salary_employeeToemployee              salary?      @relation("salary_employeeToemployee")
+  task_task_employeeToemployee                  task[]       @relation("task_employeeToemployee")
+}
+
+model expense {
+  id                            Int    @id @default(autoincrement())
+  branch                        Int
+  name                          String
+  category                      String
+  amount                        Int
+  day                           String
+  document                      String @default("")
+  status                        String @default("Pending")
+  branch_expense_branchTobranch branch @relation("expense_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model holiday {
+  id                            Int    @id @default(autoincrement())
+  branch                        Int
+  day                           String
+  name                          String
+  branch_holiday_branchTobranch branch @relation("holiday_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model incident {
+  id                                Int     @id @default(autoincrement())
+  branch                            Int
+  variant                           Int
+  kind                              String
+  units                             Int
+  reason                            String
+  status                            String  @default("Pending")
+  branch_incident_branchTobranch    branch  @relation("incident_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  variant_incident_variantTovariant variant @relation("incident_variantTovariant", fields: [variant], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model line {
+  id                               Int       @id @default(autoincrement())
+  branch                           Int
+  purchase                         Int
+  variant                          Int
+  units                            Int
+  received                         Int       @default(0)
+  branch_line_branchTobranch       branch    @relation("line_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  purchase_line_purchaseTopurchase purchase  @relation("line_purchaseTopurchase", fields: [purchase], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  variant_line_variantTovariant    variant   @relation("line_variantTovariant", fields: [variant], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  receipt_receipt_lineToline       receipt[] @relation("receipt_lineToline")
+}
+
+model maintenance {
+  id                                Int    @id @default(autoincrement())
+  branch                            Int
+  asset                             Int
+  day                               String
+  details                           String
+  asset_maintenance_assetToasset    asset  @relation("maintenance_assetToasset", fields: [asset], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  branch_maintenance_branchTobranch branch @relation("maintenance_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model movement {
+  id                                Int     @id @default(autoincrement())
+  branch                            Int
+  variant                           Int
+  kind                              String
+  delta                             Int
+  day                               String
+  reference                         String
+  branch_movement_branchTobranch    branch  @relation("movement_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  variant_movement_variantTovariant variant @relation("movement_variantTovariant", fields: [variant], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model notification {
+  id                                 Int    @id @default(autoincrement())
+  branch                             Int
+  name                               String
+  day                                String
+  branch_notification_branchTobranch branch @relation("notification_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model organization {
+  id                                       Int      @id @default(autoincrement())
+  name                                     String
+  branch_branch_organizationToorganization branch[] @relation("branch_organizationToorganization")
+}
+
+model payroll {
+  id                                  Int      @id @default(autoincrement())
+  branch                              Int
+  period                              Int
+  employee                            Int
+  basic                               Int
+  allowances                          Int
+  overtime                            Int
+  bonus                               Int      @default(0)
+  incentive                           Int      @default(0)
+  advance                             Int      @default(0)
+  deductions                          Int      @default(0)
+  statutory                           Int
+  loss                                Int
+  net                                 Int
+  status                              String   @default("Review")
+  branch_payroll_branchTobranch       branch   @relation("payroll_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  employee_payroll_employeeToemployee employee @relation("payroll_employeeToemployee", fields: [employee], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  period_payroll_periodToperiod       period   @relation("payroll_periodToperiod", fields: [period], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([period, employee])
+}
+
+model period {
+  id                             Int       @id @default(autoincrement())
+  branch                         Int
+  month                          String
+  payroll_payroll_periodToperiod payroll[] @relation("payroll_periodToperiod")
+  branch_period_branchTobranch   branch    @relation("period_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([branch, month])
+}
+
+model permission {
+  role       String
+  capability String
+  roles      roles  @relation(fields: [role], references: [name], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([role, capability])
+}
+
+model product {
+  id                                        Int        @id @default(autoincrement())
+  branch                                    Int
+  name                                      String
+  category                                  Int
+  department                                Int
+  branch_product_branchTobranch             branch     @relation("product_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  category_product_categoryTocategory       category   @relation("product_categoryTocategory", fields: [category], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  department_product_departmentTodepartment department @relation("product_departmentTodepartment", fields: [department], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  variant_variant_productToproduct          variant[]  @relation("variant_productToproduct")
+}
+
+model purchase {
+  id                                   Int      @id @default(autoincrement())
+  branch                               Int
+  supplier                             Int
+  due                                  String
+  status                               String   @default("Pending")
+  line_line_purchaseTopurchase         line[]   @relation("line_purchaseTopurchase")
+  branch_purchase_branchTobranch       branch   @relation("purchase_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  supplier_purchase_supplierTosupplier supplier @relation("purchase_supplierTosupplier", fields: [supplier], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model receipt {
+  id                            Int    @id @default(autoincrement())
+  branch                        Int
+  line                          Int
+  units                         Int
+  status                        String @default("Pending")
+  branch_receipt_branchTobranch branch @relation("receipt_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  line_receipt_lineToline       line   @relation("receipt_lineToline", fields: [line], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model requisition {
+  id                                   Int     @id @default(autoincrement())
+  branch                               Int
+  variant                              Int
+  units                                Int
+  reason                               String
+  status                               String  @default("Pending")
+  branch_requisition_branchTobranch    branch  @relation("requisition_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  variant_requisition_variantTovariant variant @relation("requisition_variantTovariant", fields: [variant], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model roles {
+  name       String       @id
+  account    account[]
+  permission permission[]
+}
+
+model roster {
+  id                                 Int      @id @default(autoincrement())
+  branch                             Int
+  employee                           Int
+  day                                String
+  shift                              Int
+  branch_roster_branchTobranch       branch   @relation("roster_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  employee_roster_employeeToemployee employee @relation("roster_employeeToemployee", fields: [employee], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  shift_roster_shiftToshift          shift    @relation("roster_shiftToshift", fields: [shift], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([employee, day])
+}
+
+model salary {
+  id                                 Int      @id @default(autoincrement())
+  branch                             Int
+  employee                           Int      @unique
+  basic                              Int
+  housing                            Int
+  travel                             Int
+  food                               Int
+  extra                              Int
+  overtime                           Int
+  statutory                          Int
+  branch_salary_branchTobranch       branch   @relation("salary_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  employee_salary_employeeToemployee employee @relation("salary_employeeToemployee", fields: [employee], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model session_token {
+  id                                     Int      @id @default(autoincrement())
+  branch                                 Int
+  token                                  String   @unique
+  account                                Int
+  expires                                DateTime @db.Timestamp(6)
+  account_session_token_accountToaccount account  @relation("session_token_accountToaccount", fields: [account], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  branch_session_token_branchTobranch    branch   @relation("session_token_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@index([expires], map: "session_expiry")
+}
+
+model shift {
+  id                          Int      @id @default(autoincrement())
+  branch                      Int
+  name                        String
+  starts                      String
+  ends                        String
+  roster_roster_shiftToshift  roster[] @relation("roster_shiftToshift")
+  branch_shift_branchTobranch branch   @relation("shift_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model supplier {
+  id                                   Int        @id @default(autoincrement())
+  branch                               Int
+  name                                 String
+  contact                              String
+  purchase_purchase_supplierTosupplier purchase[] @relation("purchase_supplierTosupplier")
+  branch_supplier_branchTobranch       branch     @relation("supplier_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model task {
+  id                               Int      @id @default(autoincrement())
+  branch                           Int
+  name                             String
+  employee                         Int
+  due                              String
+  priority                         String
+  status                           String   @default("Open")
+  branch_task_branchTobranch       branch   @relation("task_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  employee_task_employeeToemployee employee @relation("task_employeeToemployee", fields: [employee], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model variant {
+  id                                       Int           @id @default(autoincrement())
+  branch                                   Int
+  product                                  Int
+  sku                                      String
+  barcode                                  String
+  size                                     String
+  colour                                   String
+  cost                                     Int
+  minimum                                  Int
+  balance_balance_variantTovariant         balance?      @relation("balance_variantTovariant")
+  incident_incident_variantTovariant       incident[]    @relation("incident_variantTovariant")
+  line_line_variantTovariant               line[]        @relation("line_variantTovariant")
+  movement_movement_variantTovariant       movement[]    @relation("movement_variantTovariant")
+  requisition_requisition_variantTovariant requisition[] @relation("requisition_variantTovariant")
+  branch_variant_branchTobranch            branch        @relation("variant_branchTobranch", fields: [branch], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  product_variant_productToproduct         product       @relation("variant_productToproduct", fields: [product], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([branch, sku])
+}
+
+model request_limit {
+ bucket String @id
+ hits Int
+ expires DateTime @db.Timestamp(6)
+ @@index([expires], map: "limit_expiry")
+}

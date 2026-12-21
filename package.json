@@ -1,0 +1,48 @@
+{
+  "name": "able-retail-os",
+  "version": "1.0.0",
+  "description": "AI-powered retail ERP, CRM and HRMS platform developed by Able Software.",
+  "scripts": {
+    "test": "node --env-file=.env test.mjs",
+    "dev": "next dev --webpack -H 127.0.0.1",
+    "start": "next start -H 127.0.0.1",
+    "build": "next build --webpack",
+    "lint": "eslint app lib components",
+    "typecheck": "tsc --noEmit",
+    "seed": "node --env-file=.env prisma/seed.mjs",
+    "postinstall": "prisma generate"
+  },
+  "keywords": [],
+  "author": "",
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "@radix-ui/react-slot": "^1.5.4",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tanstack/react-table": "^8.21.3",
+    "@types/node": "^24.19.5",
+    "@types/papaparse": "^5.5.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "class-variance-authority": "^0.7.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "lucide-react": "^1.94.0",
+    "next": "^16.5.3",
+    "papaparse": "^5.7.2",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "prisma": "^6.19.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.94.0",
+    "recharts": "^3.11.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "zod": "^4.6.7"
+  },
+  "private": true,
+  "overrides": {
+    "effect": "3.22.6",
+    "deepmerge-ts": "8.0.0"
+  }
+}

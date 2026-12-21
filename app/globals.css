@@ -1,0 +1,523 @@
+@import "tailwindcss" source(none);
+@source "./";
+@source "../components";
+:root {
+  --paper: #fff;
+  --bg: #f6f6f5;
+  --ink: #191919;
+  --border: #e5e5e4;
+  --muted: #686865;
+}
+.dark {
+  --paper: #202020;
+  --bg: #151515;
+  --ink: #fafafa;
+  --border: #363636;
+  --muted: #aaa;
+  color-scheme: dark;
+}
+body {
+  font:
+    14px/1.5 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+.shell,
+.login {
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+button,
+.upload,
+summary {
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 8px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 13px;
+}
+button:hover,
+.upload:hover,
+tr:hover {
+  background: var(--bg);
+}
+button:disabled {
+  opacity: 0.4;
+}
+.primary,
+.primary:hover {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 16px;
+}
+.primary:hover {
+  opacity: 0.85;
+}
+input,
+select {
+  padding: 9px 11px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-width: 0;
+}
+label {
+  text-transform: capitalize;
+  font-size: 13px;
+  font-weight: 500;
+}
+label input,
+label select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+input[hidden] {
+  display: none;
+}
+h1,
+h2,
+strong,
+.brand {
+  letter-spacing: -0.045em;
+  font-weight: 650;
+}
+h2 {
+  font-size: 29px;
+  margin-right: auto;
+}
+h3 {
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 19px;
+  letter-spacing: -0.025em;
+}
+small,
+p,
+footer {
+  color: var(--muted);
+  font-size: 13px;
+}
+small {
+  font-size: 11px;
+  letter-spacing: 0.055em;
+  font-weight: 500;
+}
+p {
+  margin: 10px 0;
+}
+.brand {
+  font-size: 25px;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+.brand span {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #ccc;
+  margin-left: 4px;
+}
+.login {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  background: white;
+}
+.login > div {
+  background: #151515;
+  color: white;
+  padding: 12%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.login .brand {
+  position: absolute;
+  top: 48px;
+}
+.login h1 {
+  font-size: clamp(32px, 4.4vw, 75px);
+}
+.login > div p {
+  color: #bbb;
+  font-size: 16px;
+}
+.login form {
+  align-self: center;
+  width: min(80%, 370px);
+  margin: auto;
+}
+.login h2 {
+  margin-top: 15px;
+}
+.login label {
+  display: block;
+  margin: 21px 0;
+}
+.login button {
+  width: 100%;
+}
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: #141414;
+  width: 235px;
+  padding: 18px 14px;
+  overflow: auto;
+  color: white;
+  z-index: 5;
+}
+aside .brand {
+  margin: 0 12px 35px;
+}
+aside button {
+  width: 100%;
+  color: #ccc;
+  padding: 12px;
+  gap: 12px;
+}
+aside button:hover,
+aside button.active {
+  background: #303030;
+  color: white;
+}
+aside small {
+  display: block;
+  margin: 28px 12px 9px;
+  color: #999;
+  font-size: 10px;
+  letter-spacing: 0.13em;
+}
+.sub {
+  margin-left: 20px;
+  border-left: 1px solid #444;
+  padding-left: 9px;
+}
+.sub button {
+  padding: 7px 12px;
+}
+aside svg,
+header svg,
+.assistant svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.7;
+}
+.workspace {
+  margin-left: 235px;
+}
+.hide aside {
+  display: none;
+}
+.hide .workspace {
+  margin: 0;
+}
+header,
+.heading,
+.tools,
+footer,
+.assistant form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 3%;
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+header select {
+  border: none;
+  font-weight: 600;
+  padding: 5px;
+}
+header button {
+  padding: 8px;
+}
+.search {
+  margin-left: auto;
+  position: relative;
+  width: min(26vw, 310px);
+}
+.search svg {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  color: var(--muted);
+}
+.search input {
+  padding-left: 35px;
+  width: 100%;
+  background: var(--bg);
+  font-size: 13px;
+}
+.search section,
+details section {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  padding: 14px;
+  box-shadow: 0 10px 30px #0001;
+  width: 280px;
+  max-height: 70vh;
+  overflow: auto;
+}
+.search button {
+  width: 100%;
+}
+summary {
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px;
+  font-size: 12px;
+}
+main {
+  padding: 30px 3% 60px;
+  max-width: 1750px;
+  margin: auto;
+}
+.heading,
+.tools {
+  margin: 4px 0 22px;
+  flex-wrap: wrap;
+}
+.tools input {
+  margin-right: auto;
+}
+.kpis,
+.charts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.charts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+section,
+article,
+.modal,
+.assistant,
+.drawer,
+.upload,
+.tools button:not(.primary) {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+article,
+.modal,
+.assistant {
+  padding: 22px;
+}
+.kpis article {
+  cursor: pointer;
+}
+.kpis article:hover {
+  border-color: var(--muted);
+}
+.kpis p {
+  margin: 18px 0 0;
+}
+strong {
+  font-size: clamp(21px, 2vw, 32px);
+  display: block;
+  margin: 2px 0 6px;
+}
+.charts button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+}
+.recharts-wrapper {
+  font-size: 11px;
+}
+.recharts-default-tooltip {
+  color: #171717;
+}
+.scroll {
+  overflow: auto;
+  max-height: 68vh;
+}
+table {
+  width: 100%;
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+}
+th,
+td {
+  border-bottom: 1px solid var(--border);
+  padding: 13px 15px;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+th {
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  text-transform: capitalize;
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 500;
+}
+td button,
+footer button,
+.assistant > button {
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+}
+.status {
+  font-weight: 600;
+}
+footer {
+  justify-content: flex-end;
+  padding: 12px;
+}
+.veil,
+.drawer,
+.toast {
+  position: fixed;
+  z-index: 10;
+}
+.veil {
+  inset: 0;
+  background: #0006;
+  display: grid;
+  place-items: center;
+}
+.modal {
+  width: min(94vw, 600px);
+  max-height: 90vh;
+  overflow: auto;
+}
+.drawer {
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: min(480px, 100%);
+  overflow: auto;
+  box-shadow: -10px 0 60px #0002;
+}
+.drawer .assistant {
+  border: none;
+}
+.assistant h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.assistant form {
+  margin: 20px 0;
+}
+.assistant input {
+  flex: 1;
+}
+.assistant article {
+  margin-top: 15px;
+}
+.assistant > button {
+  margin: 3px;
+}
+.toast,
+.login .toast {
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #343434;
+  color: white;
+  padding: 12px 20px;
+  width: auto;
+}
+@media (max-width: 1100px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  aside,
+  .login > div,
+  header > svg {
+    display: none;
+  }
+  .hide aside {
+    display: block;
+    top: 63px;
+  }
+  .workspace {
+    margin: 0;
+  }
+  .login,
+  .charts {
+    grid-template-columns: 1fr;
+  }
+  header {
+    gap: 1px;
+  }
+  header select {
+    max-width: 28vw;
+  }
+  .search {
+    width: 15vw;
+  }
+  .search section {
+    right: -80px;
+  }
+  article {
+    padding: 14px;
+  }
+  .heading h2 {
+    font-size: 23px;
+  }
+  .kpis {
+    gap: 8px;
+  }
+  .kpis small {
+    letter-spacing: 0;
+  }
+  .kpis strong {
+    font-size: 19px;
+  }
+  .tools input {
+    width: 100%;
+  }
+}
+@media print {
+  aside,
+  header,
+  button,
+  .heading button,
+  .tools {
+    display: none !important;
+  }
+  .workspace {
+    margin: 0;
+  }
+  body:has(.slip) * {
+    visibility: hidden;
+  }
+  .slip,
+  .slip * {
+    visibility: visible !important;
+  }
+  .slip {
+    position: fixed;
+    top: 0;
+  }
+  .charts article {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,1 @@
+Manage fashion store inventory, supplier receipts, staff, schedules, payroll, service, expenses and tasks with a shared dashboard, audit history and permission-aware English/Tamil assistant. Demonstrate with synthetic records only. Exclude billing, checkout and marketing.

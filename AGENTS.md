@@ -1,0 +1,2 @@
+# ABLE Retail OS
+Keep changes in this repository. Use strict TypeScript, Next App Router and PostgreSQL through Prisma. Review the migration and docs/IMPLEMENTATION_STATUS.md first. Scope every operation to session branch and capability, including assistant reads. Validate payloads, parameterize SQL and audit writes in the same transaction. Use integer paise. Never expose credentials or use real client records. No POS, billing, public deployment or external messages. Run lint, typecheck, integration tests and build. Record limitations in the status file.

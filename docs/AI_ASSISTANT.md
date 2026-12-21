@@ -1,0 +1,4 @@
+# ABLE AI Store Assistant
+Offline mode matches English and Tamil keywords to a fixed set of read-only queries. Try “Which deliveries are delayed?”, “Low stock”, “இன்று வராதவர்கள்” or “சம்பளம்”. It does not retain conversational context. Summaries use the current authorized snapshot. Results show record identifiers or aggregate sources and time scope. Tamil headings coexist with English column names.
+
+For optional live intent classification set AI_MODE to ollama with AI_URL pointing to the full local /api/chat endpoint, or openai with a full compatible /v1/chat/completions URL and AI_KEY. Set AI_MODEL and restart. Only questions and the classification instructions leave the server. Model output must match an allowed topic. No model SQL, generated figures or writes are accepted. A provider failure falls back to offline mode. Question text and topic are stored locally. Avoid personal information. Live providers have not been tested.
