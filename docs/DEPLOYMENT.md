@@ -2,9 +2,9 @@
 
 Updated 21 December 2026.
 
-- GitHub repository target is arandom585-lang/able-retail-os on main.
+- Public repository [arandom585-lang/able-retail-os](https://github.com/arandom585-lang/able-retail-os) published on main. GitHub confirmed public visibility, default branch main and anonymous HTTP 200.
 - Vercel hosting is on hold by request. No public application URL, project link or automatic deployment has been configured. No live verification has occurred.
-- Local PostgreSQL 16 is operational. The separate Neon free-tier database is pending marketplace terms acceptance. No cloud credentials have been provisioned.
+- Local PostgreSQL 16 is operational. The separate Neon free-tier database (able-retail-os-demo, Singapore) is pending marketplace terms acceptance. The CLI returned integration_terms_acceptance_required. No hosting project was created. No cloud credentials have been provisioned.
 - Incremental infrastructure spend is $0 per month. No paid services enabled.
 
 ## Release configuration
