@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "AI-powered retail ERP, CRM and HRMS platform developed by Able Software.",
   "scripts": {
-    "test": "node --env-file=.env test.mjs",
+    "test": "node hosted-test.mjs && node --env-file=.env test.mjs",
     "dev": "next dev --webpack -H 127.0.0.1",
     "start": "next start -H 127.0.0.1",
     "build": "next build --webpack",

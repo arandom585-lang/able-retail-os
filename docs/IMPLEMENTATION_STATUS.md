@@ -15,3 +15,6 @@ Phase 6. app/page.tsx, api route, components, assistant and CSS added. Live clas
 
 ## Public repository preparation
 Updated public tour, API, role restrictions, session handling, assistant, record actions, navigation and documentation. Migration 002_limits adds rate counters and expiry indexes. Local production build, lint, strict types, npm audit, private workflow tests and public Chrome tests passed. Public mode is read-only. Hosting paused by request. See DEPLOYMENT.md for outstanding database and release steps.
+
+## Hosting readiness recheck
+Added vercel.json for the Next.js root, Singapore region and security headers. lib/hosted.ts validates pooled Neon configuration and limits Prisma connections. hosted-test.mjs checks the URL policy. No schema changes. Local production build, lint, typecheck, integration tests, Chrome tour and dependency audit passed. No cloud connections were tested. The dedicated database remains pending by request. Preserve the trial until a no-charge launch is possible.

@@ -1,3 +1,4 @@
+import { hostedDatabase } from "./hosted";
 import { PrismaClient, Prisma } from "@prisma/client";
 import {
   createHash,
@@ -9,7 +10,11 @@ import { cookies } from "next/headers";
 import { z } from "zod";
 import { modules, self, Data, Row } from "./catalog";
 const cache = globalThis as unknown as { db?: PrismaClient };
-export const db = (cache.db ??= new PrismaClient());
+export const db = (cache.db ??= new PrismaClient(
+  process.env.VERCEL
+    ? { datasourceUrl: hostedDatabase(process.env.DATABASE_URL) }
+    : undefined,
+));
 export type Tx = Prisma.TransactionClient;
 export const today = () =>
   new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Kolkata" }).format(
